@@ -19,6 +19,16 @@ li { font-size: 24px; margin: 10px; }
   border-radius: 8px;
   text-decoration: none;
 }
+input, select, .btn {
+  display: block;
+  width: 260px;
+  margin: 10px auto;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  box-sizing: border-box;
+  font-size: 16px;
+}
 </style>
 <head>
   <meta charset="UTF-8">
@@ -34,6 +44,24 @@ li { font-size: 24px; margin: 10px; }
     <li>Борода: 700 ₽</li>
     <li>Женская стрижка: 2000 ₽</li>
   </ul>
-<a class="btn" href="tel:+70000000000">Записаться</a>
+<form id="form">
+  <input type="text" placeholder="Ваше имя" required>
+  <select required>
+    <option value="">Выберите услугу</option>
+    <option>Мужская стрижка</option>
+    <option>Борода</option>
+    <option>Женская стрижка</option>
+  </select>
+  <input type="datetime-local" required>
+  <button class="btn" type="submit">Записаться</button>
+</form>
+<p id="message"></p>
+
+<script>
+  document.getElementById('form').addEventListener('submit', function (event) {
+    event.preventDefault();
+    document.getElementById('message').textContent = 'Это демо: форма работает!';
+  });
+</script>
 </body>
 </html>
